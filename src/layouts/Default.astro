@@ -53,7 +53,7 @@ import "../styles/app.css"
               setTimeout(function () {
                 document.querySelector("#page_loader")?.setAttribute("style", "opacity: 0; visibility: hidden;")
                 Fetch.AccessibilitySettings()
-                Create.AccessibilityWidget()
+                
                 Other.ApplyAccessibility()
               }, 500)
               break
@@ -67,6 +67,9 @@ import "../styles/app.css"
               switch (actionType) {
                 case "open_contact_form":
                   Create.ContactFormDialog()
+                  break
+                case "open_accessibility_widget":
+                  Create.AccessibilityWidget()
                   break
                 default:
                   break

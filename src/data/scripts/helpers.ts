@@ -19,6 +19,9 @@ export class Control {
     const getElement = bodyEl.querySelector(".backdrop")
     getElement?.remove()
   }
+  static stringBlank(input: string) {
+    return input.trim().length === 0
+  }
 }
 export class Create {
   static Dialog(id: string, title: string, body: string) {
@@ -46,18 +49,9 @@ export class Create {
   }
   static AccessibilityWidget() {
     const getSettings = Fetch.AccessibilitySettings()
-    const bodyEl = document.body
-    const buttonEl = document.createElement("button")
-    buttonEl.setAttribute("id", "accessibility_btn")
-    buttonEl.setAttribute("class", "fixed z-50 bottom-6 right-6 h-13 w-13 ring-1 ring-sky-500 transition duration-[0.3s] hover:ring-2 hover:ring-sky-300 shadow-md bg-2xl bg-blue-500 cursor-pointer text-white items-center justify-center flex")
-    buttonEl.setAttribute("aria-label", "Accessibility Settings")
-    buttonEl.title = "Accessibility Settings"
-    buttonEl.innerHTML = `<span class="iconify fa6-solid--universal-access text-2xl"></span>`
-    bodyEl?.appendChild(buttonEl)
-    buttonEl.addEventListener("click", function(event) {
-      const element_id = "accessibility_dialog"
-      const dialog_element = document.getElementById(element_id)
-      const settingsBody = `
+    const element_id = "accessibility_dialog"
+    const dialog_element = document.getElementById(element_id)
+    const settingsBody = `
         <form method="dialog" class="flex flex-col gap-[0.5em]" id="settings">
             <fieldset class="fieldset bg-base-200 border-base-300 w-full border p-4 mb-1">
               <legend class="fieldset-legend">Vision</legend>
@@ -81,30 +75,26 @@ export class Create {
             </fieldset>
             <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4 mb-1">
               <legend class="fieldset-legend">Motion</legend>
-              <label class="label" for="motion_no_transitions">
-                <input type="checkbox" class="checkbox" id="motion_no_transitions" name="motion_no_transitions" ${getSettings.no_motion ? `checked` : ``} />
-                Reduce Transitions
-              </label>
             </fieldset>
             <button class="btn btn-success" type="submit" title="Apply my changes"><span aria-hidden="true" class="iconify fa6-solid--circle-check h-6 w-6 shrink-0 stroke-current m r-1"></span>Apply my changes</button>
           </form>
       `
-      Create.Dialog(element_id, "Accessibility Settings", settingsBody)
-      document.querySelector<HTMLFormElement>(dialog_element + ", #settings")?.addEventListener("submit", function(event2) {
-        const formData = new FormData(this!)
-        const formObject = Object.fromEntries(formData)
-        localStorage.setItem("accessibility_settings", JSON.stringify({
-          no_motion: formObject.motion_no_transitions === "on" ? true : false,
+    Create.Dialog(element_id, "Accessibility Settings", settingsBody)
+    document.querySelector<HTMLFormElement>(dialog_element + ", #settings")?.addEventListener("submit", function (event2) {
+      const formData = new FormData(this!)
+      const formObject = Object.fromEntries(formData)
+      localStorage.setItem(
+        "accessibility_settings",
+        JSON.stringify({
           text_size: formObject.vision_text_size,
           color_invert: formObject.vision_invert_colors === "on" ? true : false,
-          no_color: formObject.vision_no_colors === "on" ? true : false,
-        }))
-        document.getElementById(element_id)?.remove()
-        Control.allowScroll()
-        window.location.reload()
-        event2.preventDefault()
-      })
-      event.preventDefault()
+          no_color: formObject.vision_no_colors === "on" ? true : false
+        })
+      )
+      document.getElementById(element_id)?.remove()
+      Control.allowScroll()
+      window.location.reload()
+      event2.preventDefault()
     })
   }
   static ContactFormDialog() {
@@ -120,16 +110,17 @@ export class Other {
     const styleElement = document.createElement("style")
     const headElement = document.querySelector("head")
     const styleSheetData = `
-      ${getSettings.no_motion ? `* {transition: unset !important;}` : ``}
-      ${getSettings.text_size === "extra_large" ? `* {font-size: var(--text-2xl) !important; line-height: var(--text-2xl--line-height) !important;}`: ``}
-      ${getSettings.text_size === "large" ? `* {font-size: var(--text-xl) !important; line-height: var(--text-xl--line-height) !important;}`: ``}
-      ${getSettings.text_size === "medium" ? `* {font-size: var(--text-lg) !important; line-height: var(--text-lg--line-height) !important;}`: ``}
-      ${getSettings.text_size === "small" ? `* {font-size: var(--text-sm) !important; line-height: var(--text-sm--line-height) !important;}`: ``}
-      ${getSettings.no_color ? `header, main, footer, dialog, section {filter: grayscale(100%) !important;} #accessibility_btn {filter: grayscale(100%) !important;} body {background-image: none !important;}`: ``}
-      ${getSettings.color_invert ? `header, main, footer, dialog {filter: invert(100%) !important;} #accessibility_btn {filter: invert(100%) !important;} body {background-image: none !important;}`: ``}
+      ${getSettings.text_size === "extra_large" ? `* {font-size: var(--text-2xl) !important; line-height: var(--text-2xl--line-height) !important;}` : ``}
+      ${getSettings.text_size === "large" ? `* {font-size: var(--text-xl) !important; line-height: var(--text-xl--line-height) !important;}` : ``}
+      ${getSettings.text_size === "medium" ? `* {font-size: var(--text-lg) !important; line-height: var(--text-lg--line-height) !important;}` : ``}
+      ${getSettings.text_size === "small" ? `* {font-size: var(--text-sm) !important; line-height: var(--text-sm--line-height) !important;}` : ``}
+      ${getSettings.no_color ? `header, main, footer, dialog, section, div[role=alert], blockquote {filter: grayscale(100%) !important;} body {background-image: none !important;}` : ``}
+      ${getSettings.color_invert ? `header, main, footer, section, dialog, div[role=alert], blockquote {filter: invert(100%) !important;} body {background-image: none !important;}` : ``}
     `
-    styleElement.innerHTML = styleSheetData
-    headElement?.appendChild(styleElement)
+    if (!Control.stringBlank(styleSheetData)) {
+      styleElement.innerHTML = styleSheetData
+      headElement?.appendChild(styleElement)
+    }
   }
 }
 export class Fetch {

@@ -7,10 +7,10 @@ import { loadEnv } from 'vite'
 const {SITE_DOMAIN, PORT, ALL_HOSTS} = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), '')
 
 export default defineConfig({
-  site: String(SITE_DOMAIN),
+  site: SITE_DOMAIN,
   server: {
     port: Number(PORT),
-    host: Boolean(ALL_HOSTS)
+    host: ALL_HOSTS === "true"
   },
   output: "static",
   trailingSlash: "never",

@@ -254,7 +254,8 @@ export const Website_Icons: Icon_Stylesheets[] = [
       "book",
       "robot",
       "envelope",
-      "universal-access"
+      "universal-access",
+      "paper-plane"
     ]
   },
   {

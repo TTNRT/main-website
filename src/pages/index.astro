@@ -1,6 +1,6 @@
 ---
 import {Image} from "astro:assets"
-import {Services, Projects, Partners} from "../data/scripts/database"
+import {Services, Projects, Partners, Socials} from "../data/scripts/database"
 import Default from "../layouts/Default.astro"
 import Card from "../components/Card.astro"
 import Section from '../components/Section.astro'
@@ -48,7 +48,7 @@ import Section from '../components/Section.astro'
       {Partners.length > 0 ? (
         Partners.flatMap((item) => (
           <Card title={item.name} icon={null} link={item.website_link}>
-            <Image src={item.logo} width={128} height={128} alt="partner_logo" loading="eager" fetchpriority="high" />
+            <Image src={item.logo} width={128} height={128} alt="partner_logo" loading="eager" fetchpriority="high" class="rounded-full" />
             <p>Been a partner with TTNRT Corporation since {item.date_since} and still is today!</p>
           </Card>
         ))
@@ -59,6 +59,6 @@ import Section from '../components/Section.astro'
   </Section>
   <Section>
     <h1>Interested in us?</h1>
-    <p>Not a problem! Send us an email and we'll get everything sorted out for you! You can also join our Discord server as well if you prefer!</p>
+    <p>Not a problem! Send us an <a href={Socials[8].link}>email</a> and we'll get everything sorted out for you! You can also join our <a href={Socials[0].link}>Discord server</a> as well if you prefer!</p>
   </Section>
 </Default>

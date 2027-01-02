@@ -23,12 +23,6 @@ export const Socials: Link_groups[] = [
     link: "https://github.com/TTNRT"
   },
   {
-    name: "reddit",
-    title: "Reddit",
-    icon: "simple-icons--reddit",
-    link: "https://www.reddit.com/r/TTNRT/"
-  },
-  {
     name: "ttgit",
     title: "TTGit",
     icon: "simple-icons--gitea",
@@ -260,6 +254,6 @@ export const Website_Icons: Icon_Stylesheets[] = [
   },
   {
     name: "simple-icons",
-    data: ["discord", "github", "reddit", "gitea", "bluesky", "huggingface", "astro", "openid", "mastodon", "googlegemini", "liberapay", "gitbook"]
+    data: ["discord", "github", "gitea", "bluesky", "huggingface", "astro", "openid", "mastodon", "googlegemini", "liberapay", "gitbook"]
   }
 ]

@@ -59,6 +59,6 @@ import Section from '../components/Section.astro'
   </Section>
   <Section>
     <h1>Interested in us?</h1>
-    <p>Not a problem! Send us an <a href={Socials[8].link}>email</a> and we'll get everything sorted out for you! You can also join our <a href={Socials[0].link}>Discord server</a> as well if you prefer!</p>
+    <p>Not a problem! Send us an <a href={Socials.find((item => item.name === "email"))?.link}>email</a> and we'll get everything sorted out for you! You can also join our <a href={Socials.find((item => item.name === "discord"))?.link}>Discord server</a> as well if you prefer!</p>
   </Section>
 </Default>
